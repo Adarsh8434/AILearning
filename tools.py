@@ -9,6 +9,7 @@ def get_city_weather(city):
 
         url=f"https://wttr.in/{city}?format=3"
         response = requests.get(url,timeout=100)
+        response.raise_for_status()  # Raise an exception for HTTP errors
         return response.text
     except requests.exceptions.RequestException:
         return "Unable to fetch current temperature. Please try again."
@@ -38,7 +39,7 @@ TOOLS = [
                         "description": "City to get the weather for"
                     }
                 },
-                # "required": ["city"]
+                "required": ["city"]
             },
         },
     }
