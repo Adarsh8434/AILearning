@@ -1,5 +1,6 @@
 #Standard library imports
-import os 
+import os
+from types import SimpleNamespace 
 
 #Third party imports
 from openai import OpenAI
@@ -18,29 +19,86 @@ messages=[]
 messages.append(
    {
     "role": "system",
-    "content": "Act like a very humble agent and respond always under 20 words"
+    "content": "Act like a very humble agent and respond always under 50 words"
    } 
 )
 max_steps=4
+
+
+def stream_chat(messages):
+    stream =  client.chat.completions.create(
+        model=os.getenv("MODEL"),
+        messages=messages,
+        tools=TOOLS,
+        stream= True
+    )
+    full_response=""
+    tool_calls=[]
+    label_printed = False
+    for chunk in stream:
+        if not chunk.choices: continue
+        delta=chunk.choice[0].delta
+        if delta.content:
+            if not label_printed:
+                print("  👽Assistant : ",end="",flush=True)
+                label_printed = True
+            print(delta.content,end="",flush=True)
+            full_response +=delta.content
+        if delta.tool_calls:
+            for tc in delta.tool_calls or []:
+                obj=tool_calls.setdefault(
+                    tc.id,
+                    SimpleNamespace(id=None,function=SimpleNamespace(name="",arguments=""))
+                )
+                if(tc.id):
+                    obj.id=tc.id
+                if(tc.function and tc.function.name):
+                    obj.function.name+=tc.function.name
+                if(tc.function and tc.function.arguments):
+                    obj.function.arguments+=tc.function.arguments
+    if label_printed:
+        print("\n")  
+    calls_list=[]
+    for key in sorted(tool_calls):
+        calls_list.append(tool_calls[key])         
+    return full_response,calls_list
+       
+
+def build_tool_calls(tool_calls):
+    # It converts the tool_calls list into a list of dictionaries for easier serialization
+
+    payload=[]
+    for tool_call in tool_calls:
+        tool_call_dict = {
+            "id": tool_call.id,
+            "function": {
+                "name": tool_call.function.name,
+                "arguments": tool_call.function.arguments
+            }
+        }
+        payload.append(tool_call_dict)
+    return payload
+
 while True:
     user_string = input("\n😊You: ")
-    if user_string.lower() in ["quit", "exit","bye"]:break
+    if user_string.lower() in ["quit", "exit","bye"]: break
     messages.append({"role":"user","content":user_string})
 
 # chained tool calling
     for step in range(max_steps):
-        response = client.chat.completions.create (
-                model=os.getenv("MODEL"),
-                messages=messages,
-                tools=TOOLS,
-            ) 
-        
-        msg=response.choices[0].message
-        messages.append({"role":"assistant","content":msg.content})
-        
-        if not msg.tool_calls: break
-        log(f"Step {step+1}: model requested {len(msg.tool_calls)} tool calls")
-        for tool_call in msg.tool_calls:
+        full_response,tool_calls=stream_chat(messages)
+        # msg=stream.choices[0].delta
+        if not tool_calls:
+            break
+
+        log(f"Step {step+1}: model requested {len(str(tool_calls))} tool calls")
+        messages.append({
+            "role":"assistant",
+            "content":full_response,
+            "tool_calls": build_tool_calls(tool_calls)
+        })
+
+        for tool_call in tool_calls:
             result=run_tool_call(tool_call)
             messages.append({"role":"tool", "tool_call_id":tool_call.id,"content":str(result)})
           
@@ -53,7 +111,4 @@ while True:
         print("Assistant :"+ fallback)
         continue
        
-        
-    messages.append({"role":"assistant","content":msg.content})
-    print("  👽Assistant : " + ( msg.content or "No response from the assistant." ))
  
