@@ -25,19 +25,19 @@ messages.append(
 max_steps=4
 
 
-def stream_chat(messages):
+def stream_chat(msg):
     stream =  client.chat.completions.create(
         model=os.getenv("MODEL"),
-        messages=messages,
+        messages=msg,
         tools=TOOLS,
         stream= True
     )
     full_response=""
-    tool_calls=[]
+    tool_calls={}
     label_printed = False
     for chunk in stream:
         if not chunk.choices: continue
-        delta=chunk.choice[0].delta
+        delta=chunk.choices[0].delta
         if delta.content:
             if not label_printed:
                 print("  👽Assistant : ",end="",flush=True)
@@ -80,8 +80,9 @@ def build_tool_calls(tool_calls):
     return payload
 
 while True:
-    user_string = input("\n😊You: ")
-    if user_string.lower() in ["quit", "exit","bye"]: break
+    user_string = input("\n 😊 You: ")
+    if user_string.lower() in ["quit", "exit","bye"]: 
+        break
     messages.append({"role":"user","content":user_string})
 
 # chained tool calling

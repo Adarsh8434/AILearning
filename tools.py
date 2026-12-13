@@ -56,7 +56,6 @@ FUNCTION_NAME_TO_FUNCTION_MAP={
 
 def run_tool_call(tool_call):
       
-      
       func_name=tool_call.function.name
       func_args={}
       try:
@@ -71,5 +70,5 @@ def run_tool_call(tool_call):
                   
       except Exception as e: 
              result=f"Error while calling the function {func_name} with arguments {func_args}. Error: {str(e)}"
-             log(f"   🪅" "  {func_name} returned {result}")
+             log(f"     🪅 " "  {func_name} returned {result}")
       return result
