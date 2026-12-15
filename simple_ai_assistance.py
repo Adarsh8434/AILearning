@@ -40,7 +40,7 @@ def stream_chat(msg):
         delta=chunk.choices[0].delta
         if delta.content:
             if not label_printed:
-                print("  👽Assistant : ",end="",flush=True)
+                print("   👽 byyAssistant : ",end="",flush=True)
                 label_printed = True
             print(delta.content,end="",flush=True)
             full_response +=delta.content

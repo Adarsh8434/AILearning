@@ -12,5 +12,6 @@ response=client.embeddings.create(
     model=os.getenv("EMBED_MODEL"),
     input="I am a boy"
 )
-
-print(response)
+for i,emb in enumerate(response.data):
+ print(f"Embedding {i} length:{len(emb.embedding)}")
+ print(emb.embedding[:5])
