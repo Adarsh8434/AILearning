@@ -19,12 +19,18 @@ messages=[]
 messages.append(
    {
     "role": "system",
-    "content": "Act like a very humble agent and respond always under 50 words"
+    "content": """You are a helpful, humble assistant for Zorvex Technologies employees.
+                Answer general questions (programming, science, advice)  from your own knowledge.Use get_current_time, get_city_weather and get_user_city only for the current time, the weather, or the user's city.
+                For ANY question about Zorvex policies, benefits, leave, medical cover, HR, hiring, tech processes, incident reports or travel expenses, you MUST first call search_knowledge_base.
+                Answer company questions ONLY from the text that search_knowledge_base returns.
+                Do not use outside knowledge for company facts.
+                After the answer, cite the source like (leave_policy.txt #3).
+                If the returned text does not contain the answer, say exactly:
+                I could not find this in the knowledge base.
+                Keep answers under 100 words."""
    } 
 )
-max_steps=4
-
-
+max_steps=3
 def stream_chat(msg):
     stream =  client.chat.completions.create(
         model=os.getenv("MODEL"),
@@ -40,7 +46,7 @@ def stream_chat(msg):
         delta=chunk.choices[0].delta
         if delta.content:
             if not label_printed:
-                print("   👽 byyAssistant : ",end="",flush=True)
+                print("   👽 by Assistant : ",end="",flush=True)
                 label_printed = True
             print(delta.content,end="",flush=True)
             full_response +=delta.content

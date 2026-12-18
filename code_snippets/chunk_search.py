@@ -117,7 +117,7 @@ def load_vector_store():
 chunks=[]
 if os.path.exists(VECTOR_STORE_FILE):
        chunks=load_vector_store()
-       print(f"loaded {len(chunks)} chunks from the vector file {VECTOR_STORE_FILE}")
+       print(f"loaded {len(chunks)} chunks from the vector file and save to the file name {VECTOR_STORE_FILE}")
 else:
     # Lets start testing
     chunks= create_chunks()
