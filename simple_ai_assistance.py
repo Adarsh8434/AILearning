@@ -29,7 +29,7 @@ messages.append(
                 I could not find this in the knowledge base.
                 Keep answers under 100 words."""
    } 
-)
+) 
 max_steps=3
 def stream_chat(msg):
     stream =  client.chat.completions.create(
