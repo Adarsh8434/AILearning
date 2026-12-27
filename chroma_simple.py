@@ -1,22 +1,57 @@
 import chromadb  
+import os
+from openai import OpenAI
+from dotenv import load_dotenv
+
+load_dotenv()
+client=OpenAI (
+    base_url=os.getenv("BASE_URL"),
+    api_key=os.getenv("API_KEY")
+)
+EMBED_MODEL=os.getenv("EMBED_MODEL")
+def get_embedding(text):
+    response=client.embeddings.create(
+        model=EMBED_MODEL,
+        input=text
+
+    )
+    return response.data[0].embedding
+
+chunks={
+    "c0":"Leave Policy - Maternity Leave\nMaternity leave is 26 weeks of paid leave for the first two children. ",
+    "c1":"Medical Policy- Maternity Cover\nHospitalization for childbirth is coveres up to 75,000 rupees.",
+    "c2":"Travel Expense - Reimbursement\nSubmit expense claims within 30 days of the trip. Approved claims are reimbursed in 5 days",
+    "c3":"Tech-docs - Deployment Windows\nProduction deployments are allowed on Tuesdays and Thursday between 11am and 4pm"
+}
+ids=list(chunks.keys())
+documents=list(chunks.values())
+
+embeddings=[]
+for s in documents:
+    embedding=get_embedding(s)
+    embeddings.append(embedding)
 
 chroma=chromadb.Client()
  
 zorvex_collection=chroma.create_collection(
-    name="zorvex_technology"
+    name="zorvex_technology",
+    configuration={
+        "hnsw": {
+            "space": "cosine",
+        }
+    }
 )
 zorvex_collection.add(
-    ids=["c0","c1","c2","c3"],
-    documents=[
-        "Leave Policy - Maternity Leave\nMaternity leave is 26 weeks of paid leave for the first two children. ",
-        "Medical Policy- Maternity Cover\nHospitalization for childbirth is coveres up to 75,000 rupees.",
-        "Travel Expense - Reimbursement\nSubmit expense claims within 30 days of the trip. Approved claims are reimbursed in 5 days",
-        "Tech-docs - Deployment Windows\nProduction deployments are allowed on Tuesdays and Thursday between 11am and 4pm"
-    ],
+    ids=ids,
+    documents=documents,
+    embeddings=embeddings,
 )
+query="When is the production deployment allowed"
+query_embedding=get_embedding(query)
+
 
 results= zorvex_collection.query(
-    query_texts=["When is the production deployment allowed"],
+    query_embeddings=[query_embedding],
     n_results=1
 )
 print(results["documents"][0])
