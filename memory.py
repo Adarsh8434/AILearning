@@ -18,7 +18,7 @@ def list_chats():
             continue
         # I am using os.path because it solve the \ / slash problem as in window \ but in mac / used
         path= os.path.join(CHAT_FOLDER, chat_file_name)
-        data=load_data(path)
+        data=load_chats(path)
         if data is None:
             print("Data is corrupted so we neglecting it")
             continue
@@ -34,7 +34,7 @@ def list_chats():
     return chats
 
 # Load the data from the file path
-def load_data(path):
+def load_chats(path):
     with open(path,"r",encoding="utf-8") as f:
         data= json.load(f)
     return data

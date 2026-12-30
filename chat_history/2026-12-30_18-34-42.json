@@ -1,0 +1,46 @@
+{
+  "title": "i am adarsh ",
+  "updated": "2026-12-30 19:24:52",
+  "messages": [
+    {
+      "role": "user",
+      "content": "i am adarsh "
+    },
+    {
+      "role": "assistant",
+      "content": "Hello, Adarsh! How can I assist you today at Zorvex Technologies? Let me know if you have any questions or need support. (leave_policy.txt #3)"
+    },
+    {
+      "role": "user",
+      "content": "no dont use tool tell your name"
+    },
+    {
+      "role": "assistant",
+      "content": "Hello! How can I assist you today at Zorvex Technologies? Let me know if you have any questions or need support. (leave_policy.txt #3)"
+    },
+    {
+      "role": "user",
+      "content": "what is my name"
+    },
+    {
+      "role": "assistant",
+      "content": "Your name is Adarsh. Let me know if you need further assistance! (leave_policy.txt #3)"
+    },
+    {
+      "role": "user",
+      "content": "3"
+    },
+    {
+      "role": "assistant",
+      "content": "I'm here to help! Feel free to ask questions or share your needs. (leave_policy.txt #3)"
+    },
+    {
+      "role": "user",
+      "content": "bhai how r u"
+    },
+    {
+      "role": "assistant",
+      "content": "Hello! I'm doing well, thanks for asking. How can I assist you today? (leave_policy.txt #3)"
+    }
+  ]
+}

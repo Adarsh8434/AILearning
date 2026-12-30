@@ -1,0 +1,68 @@
+{
+  "title": "j",
+  "updated": "2026-12-30 17:25:59",
+  "messages": [
+    {
+      "role": "user",
+      "content": "j"
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_0dwle4m1",
+          "function": {
+            "name": "search_knowledge_base",
+            "arguments": "{\"query\":\"leave_policy\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_0dwle4m1",
+      "content": "Error while calling the function search_knowledge_base with arguments {'query': 'leave_policy'}. Error: 'str' object has no attribute 'joins'"
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_o5hmf4g5",
+          "function": {
+            "name": "search_knowledge_base",
+            "arguments": "{\"query\":\"leave_policy\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_o5hmf4g5",
+      "content": "Error while calling the function search_knowledge_base with arguments {'query': 'leave_policy'}. Error: 'str' object has no attribute 'joins'"
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_w3sq5eq4",
+          "function": {
+            "name": "search_knowledge_base",
+            "arguments": "{\"query\":\"leave policy\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_w3sq5eq4",
+      "content": "Error while calling the function search_knowledge_base with arguments {'query': 'leave policy'}. Error: 'str' object has no attribute 'joins'"
+    },
+    {
+      "role": "assistant",
+      "content": "We never reached towards the answer "
+    }
+  ]
+}
