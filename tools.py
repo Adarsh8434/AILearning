@@ -33,65 +33,59 @@ def search_knowledge_base(query):
              blocks.append(block)
        return "\n\n".joins.block
 
-
-
-
-
-
-
-TOOLS = [
-    {
-        "type": "function",
-        "function": {
-            "name": "generate_time",
-            "description": "Generates the current date and time.",
-            "parameters": {
-                "type": "object",
-                "properties": {},
-                "required": []
-            },
-        },
-    },
-    {
-        "type": "function",
-        "function": {
-            "name": "get_city_weather",
-            "description": "Returns the current weather of a city using wttr",
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "city": {
-                        "type": "string",
-                        "description": "City to get the weather for"
-                    }
-                },
-                "required": ["city"]
-            },
-        },
-    },
-    {
-        "type": "function",
-        "function": {
-            "name": "search_knowledge_base",
-            "description": (
-                "Searches the zorvex technologies company knowledge base: leave, medical, "
-                "HR, RCA, hiring, travel expenses, and tech policies available. Use it for "
-                "any question about company policies or documents. Return the most relevant "
-                "passages with their source."
-            ),
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "query": {
-                        "type": "string",
-                        "description": "The user's question, rewritten as a short, self-contained search query"
-                    }
-                },
-                "required": ["query"]
-            }
-        }
-    }
-]
+# TOOLS = [
+#     {
+#         "type": "function",
+#         "function": {
+#             "name": "generate_time",
+#             "description": "Generates the current date and time.",
+#             "parameters": {
+#                 "type": "object",
+#                 "properties": {},
+#                 "required": []
+#             },
+#         },
+#     },
+#     {
+#         "type": "function",
+#         "function": {
+#             "name": "get_city_weather",
+#             "description": "Returns the current weather of a city using wttr",
+#             "parameters": {
+#                 "type": "object",
+#                 "properties": {
+#                     "city": {
+#                         "type": "string",
+#                         "description": "City to get the weather for"
+#                     }
+#                 },
+#                 "required": ["city"]
+#             },
+#         },
+#     },
+#     {
+#         "type": "function",
+#         "function": {
+#             "name": "search_knowledge_base",
+#             "description": (
+#                 "Searches the zorvex technologies company knowledge base: leave, medical, "
+#                 "HR, RCA, hiring, travel expenses, and tech policies available. Use it for "
+#                 "any question about company policies or documents. Return the most relevant "
+#                 "passages with their source."
+#             ),
+#             "parameters": {
+#                 "type": "object",
+#                 "properties": {
+#                     "query": {
+#                         "type": "string",
+#                         "description": "The user's question, rewritten as a short, self-contained search query"
+#                     }
+#                 },
+#                 "required": ["query"]
+#             }
+#         }
+#     }
+# ]
 
 # I am mapping the function name to the actual function so that I can call it later
 FUNCTION_NAME_TO_FUNCTION_MAP={
