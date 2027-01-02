@@ -163,8 +163,7 @@ while True:
     # if command == "delete":
 
 
-
-
+    # Append the user's input to the conversation history
     messages.append({"role":"user","content":user_string})
 
 # chained tool calling
